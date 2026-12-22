@@ -1,0 +1,20 @@
+
+{
+  "name": "Atrapa el Cuadrado",
+  "short_name": "Atrapa",
+  "description": "Juego de habilidad y reflejos",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101020",
+  "theme_color": "#101020",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
