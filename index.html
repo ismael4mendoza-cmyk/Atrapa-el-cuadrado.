@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101020">
+<meta name="description" content="Atrapa el Cuadrado: consigue la mayor puntuación en 30 segundos.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>Atrapa el Cuadrado</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101020;color:white;font-family:Arial,sans-serif;text-align:center;padding:18px 12px;overflow:hidden}
+h1{color:#00eaff;font-size:clamp(24px,7vw,34px);margin:12px 0 18px}
+#info{display:flex;justify-content:space-around;max-width:440px;margin:auto;font-size:19px}
+#area{position:relative;height: min(62vh,560px);min-height:300px;margin:12px auto;max-width:600px;background:#20203b;border:2px solid #00eaff;border-radius:16px;overflow:hidden;touch-action:manipulation}
+#cuadro{width:55px;height:55px;background:#ff00cc;border-radius:12px;position:absolute;display:none;cursor:pointer;box-shadow:0 0 18px #ff00cc88;touch-action:manipulation}
+button{background:#00eaff;color:#101020;border:0;padding:13px 25px;border-radius:12px;font-size:18px;font-weight:bold}
+#mensaje{font-size:18px}
+</style>
+</head>
+<body>
+<h1>⚡ ATRAPA EL CUADRADO ⚡</h1>
+<div id="info"><p>Puntos: <span id="puntos">0</span></p><p>Tiempo: <span id="tiempo">30</span></p></div>
+<button id="start" type="button">JUGAR</button>
+<div id="area"><button id="cuadro" type="button" aria-label="Atrapar el cuadrado"></button></div>
+<h2 id="mensaje">¡Consigue la mayor puntuación!</h2>
+<script>
+let puntos=0, tiempo=30, activo=false, reloj=null;
+const cuadro=document.getElementById("cuadro"), area=document.getElementById("area");
+const puntosEl=document.getElementById("puntos"), tiempoEl=document.getElementById("tiempo");
+function mover(){
+ const maxX=Math.max(0,area.clientWidth-cuadro.offsetWidth);
+ const maxY=Math.max(0,area.clientHeight-cuadro.offsetHeight);
+ cuadro.style.left=Math.random()*maxX+"px";
+ cuadro.style.top=Math.random()*maxY+"px";
+}
+function iniciar(){
+ clearInterval(reloj); puntos=0; tiempo=30; activo=true;
+ puntosEl.textContent=puntos; tiempoEl.textContent=tiempo;
+ document.getElementById("mensaje").textContent="¡Atrápalo!";
+ cuadro.style.width="55px"; cuadro.style.height="55px";
+ cuadro.style.display="block"; mover();
+ reloj=setInterval(()=>{
+  tiempo--; tiempoEl.textContent=tiempo;
+  if(tiempo<=0){
+   activo=false; cuadro.style.display="none"; clearInterval(reloj);
+   document.getElementById("mensaje").textContent="🏆 ¡Terminaste! Puntuación: "+puntos;
+  }
+ },1000);
+}
+cuadro.addEventListener("click",()=>{
+ if(!activo)return;
+ puntos++; puntosEl.textContent=puntos;
+ const size=Math.max(25,55-Math.floor(puntos/2));
+ cuadro.style.width=size+"px"; cuadro.style.height=size+"px";
+ mover();
+});
+document.getElementById("start").addEventListener("click",iniciar);
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
